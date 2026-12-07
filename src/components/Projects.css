@@ -67,41 +67,6 @@
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }
 
-.project-card--future {
-  opacity: 0.55;
-  border-style: dashed;
-}
-
-/* ── Plix card variant ── */
-.project-card--plix {
-  border-color: rgba(255, 255, 255, 0.15);
-  box-shadow:
-    0 8px 32px rgba(0, 0, 0, 0.4),
-    0 0 0 0 rgba(255, 255, 255, 0),
-    inset 0 1px 0 rgba(255, 255, 255, 0.2),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.05);
-  transition: transform 0.4s var(--ease), border-color 0.4s var(--ease), box-shadow 0.5s var(--ease);
-}
-
-.project-card--plix::before {
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
-}
-
-.project-card--plix:hover {
-  transform: translateY(-4px);
-  border-color: rgba(255, 255, 255, 0.35);
-  box-shadow:
-    0 24px 60px rgba(0, 0, 0, 0.55),
-    0 0 35px rgba(255, 255, 255, 0.04),
-    inset 0 1px 0 rgba(255, 255, 255, 0.15);
-}
-
-.project-card--plix .project-card__badge {
-  color: var(--text);
-  border-color: rgba(255, 255, 255, 0.25);
-  background: rgba(255, 255, 255, 0.05);
-}
-
 /* ── Card Header ── */
 .project-card__header {
   display: flex;
@@ -125,99 +90,12 @@
   margin-bottom: 0;
 }
 
-/* ── Logo neon wrapper ── */
-.project-card__logo-neon {
-  position: relative;
-  display: inline-block;
-  padding: 6px;
-  border-radius: 26px; /* concentric: 20px inner anchor + 6px padding */
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow: 
-    inset 0 1px 1px rgba(255, 255, 255, 0.05),
-    0 4px 12px rgba(0, 0, 0, 0.35),
-    0 0 15px rgba(255, 255, 255, 0.05);
-  transition: border-color 0.5s var(--ease), box-shadow 0.5s var(--ease);
-  animation: plixAura 4.5s ease-in-out infinite;
-}
-
-.project-card__logo-anchor {
-  display: block;
-  border-radius: 20px;
-  overflow: hidden;
-  width: clamp(3.8rem, 8vw, 4.5rem);
-  aspect-ratio: 1;
-}
-
 .project-card__logo {
   width: 100%;
   height: 100%;
   object-fit: cover;
   border-radius: inherit;
   display: block;
-  transition: transform 0.5s var(--ease);
-}
-
-.project-card--plix:hover .project-card__logo-neon {
-  border-color: rgba(255, 255, 255, 0.45);
-  box-shadow: 
-    inset 0 1px 1px rgba(255, 255, 255, 0.1),
-    0 12px 28px rgba(0, 0, 0, 0.45),
-    0 0 25px rgba(255, 255, 255, 0.15),
-    0 0 50px rgba(255, 255, 255, 0.08);
-  animation: plixAuraActive 2.5s ease-in-out infinite;
-}
-
-.project-card--plix:hover .project-card__logo {
-  transform: scale(1.05);
-}
-
-.project-card__link.project-card__link--plix {
-  color: #ffffff;
-  text-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
-  transition: opacity 0.3s var(--ease), transform 0.3s var(--ease), text-shadow 0.3s var(--ease);
-}
-
-.project-card__link.project-card__link--plix:hover {
-  opacity: 1;
-  text-shadow: 0 0 14px rgba(255, 255, 255, 0.35), 0 0 28px rgba(255, 255, 255, 0.15);
-  transform: translateX(4px);
-}
-
-@keyframes plixAura {
-  0%, 100% {
-    box-shadow: 
-      inset 0 1px 1px rgba(255, 255, 255, 0.05),
-      0 4px 12px rgba(0, 0, 0, 0.35),
-      0 0 12px rgba(255, 255, 255, 0.04);
-    border-color: rgba(255, 255, 255, 0.14);
-  }
-  50% {
-    box-shadow: 
-      inset 0 1px 1px rgba(255, 255, 255, 0.08),
-      0 6px 16px rgba(0, 0, 0, 0.4),
-      0 0 18px rgba(255, 255, 255, 0.1);
-    border-color: rgba(255, 255, 255, 0.28);
-  }
-}
-
-@keyframes plixAuraActive {
-  0%, 100% {
-    box-shadow: 
-      inset 0 1px 1px rgba(255, 255, 255, 0.1),
-      0 12px 28px rgba(0, 0, 0, 0.45),
-      0 0 25px rgba(255, 255, 255, 0.15),
-      0 0 50px rgba(255, 255, 255, 0.08);
-    border-color: rgba(255, 255, 255, 0.45);
-  }
-  50% {
-    box-shadow: 
-      inset 0 1px 1px rgba(255, 255, 255, 0.15),
-      0 16px 36px rgba(0, 0, 0, 0.5),
-      0 0 35px rgba(255, 255, 255, 0.22),
-      0 0 65px rgba(255, 255, 255, 0.12);
-    border-color: rgba(255, 255, 255, 0.65);
-  }
 }
 
 /* ── Badge ── */
@@ -235,14 +113,6 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   margin-bottom: 0.75rem;
-}
-
-/* ── Title row (future card still uses this) ── */
-.project-card__title-row {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 0.85rem;
 }
 
 .project-card__name {
@@ -568,21 +438,11 @@
 /* ── Desktop: 2-column grid ── */
 @media (min-width: 769px) {
   .projects__grid {
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 /* Bipou camera preview */
-.project-card__header--bipou { gap: clamp(0.75rem, 2vw, 1.25rem); }
-.project-card__header--bipou .project-card__header-info { min-width: 0; }
-.project-card__logo--bipou {
-  flex: 0 0 auto;
-  width: clamp(3rem, 7vw, 4.5rem);
-  height: auto;
-  aspect-ratio: 1;
-  border: 1px solid rgba(134, 239, 172, 0.25);
-  border-radius: 18px;
-}
 .bipou-preview {
   overflow: hidden;
   margin: 0 0 1.35rem;
@@ -644,3 +504,77 @@
 .bipou-preview__hint { color: #d8f9e4; font-size: 0.63rem; }
 .bipou-preview__footer { color: #cce8d8; }
 .bipou-preview__footer span:last-child { color: #93efb5; }
+
+/* Shared project card: preview, identity, copy, metadata, stack and footer. */
+.project-card--aligned {
+  display: grid;
+  min-width: 0;
+  gap: 0.9rem;
+  align-content: start;
+}
+.project-card--aligned:hover { transform: none; }
+.project-card--aligned > :where(.project-card__header, .project-card__desc, .project-card__meta, .project-card__stack) {
+  margin: 0;
+}
+.project-card--aligned .project-card__header {
+  min-height: 4.4rem;
+  align-items: flex-start;
+  gap: clamp(0.75rem, 2vw, 1.1rem);
+}
+.project-card__header-info { min-width: 0; }
+.project-card--aligned .project-card__name {
+  font-size: clamp(1.28rem, 2.2vw, 1.85rem);
+  line-height: 1.14;
+  text-wrap: pretty;
+}
+.project-card__logo-frame {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: clamp(3.35rem, 6vw, 4.4rem);
+  aspect-ratio: 1;
+  padding: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 19px;
+  background: rgba(255, 255, 255, 0.035);
+}
+.project-card__logo-frame:focus-visible {
+  outline: 2px solid #baf2c7;
+  outline-offset: 3px;
+}
+.project-card__logo-frame .project-card__logo { border-radius: 14px; }
+.project-card__preview {
+  min-width: 0;
+  height: clamp(12.5rem, 22vw, 15rem);
+}
+.project-card__preview > :is(.plix-preview, .bipou-preview) {
+  display: grid;
+  height: 100%;
+  margin: 0;
+}
+.project-card__preview > .plix-preview { grid-template-rows: 3px auto minmax(0, 1fr) auto; }
+.project-card__preview > .bipou-preview { grid-template-rows: auto minmax(0, 1fr) auto; }
+.project-card__preview .plix-preview__body {
+  display: grid;
+  grid-template-rows: auto auto auto minmax(0, 1fr);
+  padding: 0.58rem 0.8rem 0.42rem;
+}
+.project-card__preview .plix-preview__chart { height: auto; min-height: 0; }
+.project-card__preview .plix-preview__amount { margin-bottom: 0.4rem; }
+.project-card__preview .plix-preview__stats-row { margin-bottom: 0.34rem; }
+.project-card__preview .plix-preview__bar-col { min-height: 0; }
+.project-card__preview .bipou-preview__camera { align-content: center; }
+.project-card--aligned .project-card__stack { align-self: start; }
+.project-card--aligned .project-card__footer { min-height: 2rem; padding-top: 0.75rem; }
+.project-card__footer-note { font-size: 0.88rem; color: var(--text-muted); }
+.project-card__tech--javascript { --tech-color: #f7df6e; }
+.project-card__tech--web { --tech-color: #fa9976; }
+.project-card__tech--ocr { --tech-color: #bea9ff; }
+
+@media (min-width: 769px) {
+  .projects__grid { row-gap: 0.9rem; }
+  .project-card--aligned {
+    grid-row: span 6;
+    grid-template-rows: subgrid;
+  }
+}

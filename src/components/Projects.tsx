@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import './Projects.css';
 import plixAppLogo from '../assets/apple-touch-icon.png';
 import bipouAppLogo from '../assets/bipou-icon.png';
@@ -173,71 +174,82 @@ function TechStack({ items }: { items: Tech[] }) {
   );
 }
 
+type ProjectCardProps = {
+  id: string;
+  title: string;
+  status: string;
+  description: string;
+  metadata: string;
+  icon: string;
+  preview: ReactNode;
+  stack: Tech[];
+  href?: string;
+};
+
+function ProjectCard({ id, title, status, description, metadata, icon, preview, stack, href }: ProjectCardProps) {
+  const iconImage = <img src={icon} alt="" width="192" height="192" className="project-card__logo" />;
+  return (
+    <article id={id} className="project-card project-card--aligned" data-reveal="zoom" aria-labelledby={`${id}-title`}>
+      <div className="project-card__preview">{preview}</div>
+      <div className="project-card__header">
+        {href ? (
+          <a className="project-card__logo-frame" href={href} target="_blank" rel="noopener noreferrer" aria-label={`Abrir ${title}`}>
+            {iconImage}
+          </a>
+        ) : (
+          <span className="project-card__logo-frame">{iconImage}</span>
+        )}
+        <div className="project-card__header-info">
+          <span className="project-card__badge">{status}</span>
+          <h3 id={`${id}-title`} className="project-card__name">{title}</h3>
+        </div>
+      </div>
+      <p className="project-card__desc">{description}</p>
+      <p className="project-card__meta">{metadata}</p>
+      <TechStack items={stack} />
+      <div className="project-card__footer">
+        {href ? (
+          <a href={href} target="_blank" rel="noopener noreferrer" className="project-card__link">
+            Ver o Plix →
+          </a>
+        ) : (
+          <span className="project-card__footer-note">Prévia ilustrativa</span>
+        )}
+      </div>
+    </article>
+  );
+}
+
 export default function Projects() {
   return (
     <section id="projetos" className="section-inner projects-section" data-reveal="fade">
       <div className="projects__header">
-        <p className="projects__kicker">produto, tentativa, execucao</p>
+        <p className="projects__kicker">produto, tentativa, execução</p>
         <h2 className="section-title">Projetos</h2>
       </div>
 
       <div className="projects__grid">
-        <div className="project-card project-card--plix" data-reveal="zoom">
-          <PlixPreview />
-          <div className="project-card__header">
-            <div className="project-card__logo-neon">
-              <a
-                href="https://plixv2.vercel.app"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Abrir Plix App"
-                className="project-card__logo-anchor"
-              >
-                <img src={plixAppLogo} alt="Plix App" className="project-card__logo" />
-              </a>
-            </div>
-            <div className="project-card__header-info">
-              <span className="project-card__badge">Em desenvolvimento</span>
-              <h3 className="project-card__name">Plix App</h3>
-            </div>
-          </div>
-          <p className="project-card__desc">
-            Ferramenta de gestao de vendas e calculo de comissao para
-            vendedores de loja. Feita por quem viveu o problema.
-          </p>
-          <p className="project-card__meta">Produto · Mobile · 2025</p>
-
-          <TechStack items={plixStack} />
-
-          <div className="project-card__footer">
-            <a
-              href="https://plixv2.vercel.app"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="project-card__link project-card__link--plix"
-            >
-              Ver o Plix →
-            </a>
-          </div>
-        </div>
-
-        <article id="bipou" className="project-card" data-reveal="zoom" aria-labelledby="bipou-title">
-          <BipouPreview />
-          <div className="project-card__header project-card__header--bipou">
-            <img className="project-card__logo project-card__logo--bipou" src={bipouAppLogo} width="192" height="192" alt="Ícone do Bipou" />
-            <div className="project-card__header-info">
-              <span className="project-card__badge">Status: protótipo em testes.</span>
-              <h3 id="bipou-title" className="project-card__name">
-                Bipou | Conferência de números de série pelo iPhone
-              </h3>
-            </div>
-          </div>
-          <p className="project-card__desc">
-            Criei um app web que usa a câmera do iPhone para fotografar etiquetas de caixas e registrar modelo, cor, capacidade e número de série. A ideia é reduzir erros de digitação na conferência dos produtos antes da emissão da nota fiscal. O app também organiza os itens por orçamento e gera uma declaração de conferência em A4.
-          </p>
-          <p className="project-card__meta">Web app · Mobile</p>
-          <TechStack items={bipouStack} />
-        </article>
+        <ProjectCard
+          id="plix"
+          title="Plix App"
+          status="Em desenvolvimento"
+          description="Ferramenta de gestão de vendas e cálculo de comissão para vendedores de loja. Feita por quem viveu o problema."
+          metadata="Produto · Mobile · 2025"
+          icon={plixAppLogo}
+          preview={<PlixPreview />}
+          stack={plixStack}
+          href="https://plixv2.vercel.app"
+        />
+        <ProjectCard
+          id="bipou"
+          title="Bipou | Conferência de números de série pelo iPhone"
+          status="Status: protótipo em testes."
+          description="Criei um app web que usa a câmera do iPhone para fotografar etiquetas de caixas e registrar modelo, cor, capacidade e número de série. A ideia é reduzir erros de digitação na conferência dos produtos antes da emissão da nota fiscal. O app também organiza os itens por orçamento e gera uma declaração de conferência em A4."
+          metadata="Web app · Mobile"
+          icon={bipouAppLogo}
+          preview={<BipouPreview />}
+          stack={bipouStack}
+        />
       </div>
     </section>
   );
