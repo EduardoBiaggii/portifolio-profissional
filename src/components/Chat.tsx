@@ -25,7 +25,7 @@ export default function Chat() {
         <p className="chat__kicker">respostas instantaneas</p>
         <h2 className="section-title">Converse comigo</h2>
         <p className="chat__subtitle">
-          Essa IA foi treinada com informacoes sobre mim. Pergunte o que quiser.
+          Pergunte sobre meus projetos e minha trajetória. Se a IA estiver indisponível, o guia do portfólio responde.
         </p>
       </div>
 
@@ -101,6 +101,7 @@ export default function Chat() {
             className="chat__input"
             value={input}
             placeholder="Digite sua mensagem..."
+            maxLength={800}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && send()}
             disabled={isLoading}
