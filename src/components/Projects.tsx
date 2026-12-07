@@ -176,21 +176,15 @@ export default function Projects() {
           </div>
         </div>
 
-        <div className="project-card project-card--future" data-reveal="zoom">
-          <span className="project-card__badge">Proximo ciclo</span>
-          <h3 className="project-card__name">Novo produto</h3>
+        <article id="bipou" className="project-card" data-reveal="zoom" aria-labelledby="bipou-title">
+          <span className="project-card__badge">Status: protótipo em testes.</span>
+          <h3 id="bipou-title" className="project-card__name">
+            Bipou | Conferência de números de série pelo iPhone
+          </h3>
           <p className="project-card__desc">
-            Espaco reservado para a proxima ideia validada: simples, util e com
-            foco em resolver um problema real antes de parecer grande.
+            Criei um app web que usa a câmera do iPhone para fotografar etiquetas de caixas e registrar modelo, cor, capacidade e número de série. A ideia é reduzir erros de digitação na conferência dos produtos antes da emissão da nota fiscal. O app também organiza os itens por orçamento e gera uma declaração de conferência em A4.
           </p>
-          <p className="project-card__meta">Pesquisa · Produto · em breve</p>
-
-          <div className="project-card__footer">
-            <a href="#contato" className="project-card__link">
-              Conversar sobre ideias →
-            </a>
-          </div>
-        </div>
+        </article>
       </div>
     </section>
   );
