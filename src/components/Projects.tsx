@@ -1,9 +1,10 @@
 import './Projects.css';
 import plixAppLogo from '../assets/apple-touch-icon.png';
+import bipouAppLogo from '../assets/bipou-icon.png';
 
 type Tech = {
   name: string;
-  icon: 'react' | 'typescript' | 'supabase' | 'tailwind';
+  icon: 'react' | 'typescript' | 'supabase' | 'tailwind' | 'javascript' | 'web' | 'ocr';
 };
 
 function PlixPreview() {
@@ -71,6 +72,38 @@ function PlixPreview() {
   );
 }
 
+function BipouPreview() {
+  return (
+    <figure className="bipou-preview" aria-label="Esboço da tela de leitura do Bipou com dados fictícios">
+      <div className="bipou-preview__header" aria-hidden="true">
+        <span>BIPOU · SAÍDA</span>
+        <span>ORÇAMENTO EXEMPLO</span>
+      </div>
+      <div className="bipou-preview__camera" aria-hidden="true">
+        <div className="bipou-preview__guide">
+          <div className="bipou-preview__label">
+            <strong>iPhone · Preto · 128 GB</strong>
+            <span>Serial: EXEMPLO0001</span>
+            <span className="bipou-preview__barcode" />
+          </div>
+        </div>
+        <span className="bipou-preview__hint">Etiqueta dentro da área</span>
+      </div>
+      <div className="bipou-preview__footer" aria-hidden="true">
+        <span>Leitura de etiquetas</span>
+        <span>1 aparelho neste orçamento</span>
+      </div>
+    </figure>
+  );
+}
+
+const bipouStack: Tech[] = [
+  { name: 'JavaScript', icon: 'javascript' },
+  { name: 'HTML/CSS', icon: 'web' },
+  { name: 'Tesseract.js', icon: 'ocr' },
+  { name: 'Supabase', icon: 'supabase' },
+];
+
 const plixStack: Tech[] = [
   { name: 'React', icon: 'react' },
   { name: 'TypeScript', icon: 'typescript' },
@@ -79,6 +112,18 @@ const plixStack: Tech[] = [
 ];
 
 function TechIcon({ icon }: { icon: Tech['icon'] }) {
+  if (icon === 'javascript') {
+    return <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="7" y="7" width="34" height="34" rx="5" /><path d="M21 18v12c0 5-7 5-8 1m23-12c-2-3-8-2-8 2 0 5 8 3 8 8 0 4-6 5-9 2" /></svg>;
+  }
+
+  if (icon === 'web') {
+    return <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="m18 15-9 9 9 9m12 0 9-9-9-9m-2-3-8 24" /></svg>;
+  }
+
+  if (icon === 'ocr') {
+    return <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M18 8H8v10m22-10h10v10m0 12v10H30m-12 0H8V30m5-6h22m-17-7h12m-12 14h12" /></svg>;
+  }
+
   if (icon === 'react') {
     return (
       <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
@@ -177,13 +222,21 @@ export default function Projects() {
         </div>
 
         <article id="bipou" className="project-card" data-reveal="zoom" aria-labelledby="bipou-title">
-          <span className="project-card__badge">Status: protótipo em testes.</span>
-          <h3 id="bipou-title" className="project-card__name">
-            Bipou | Conferência de números de série pelo iPhone
-          </h3>
+          <BipouPreview />
+          <div className="project-card__header project-card__header--bipou">
+            <img className="project-card__logo project-card__logo--bipou" src={bipouAppLogo} width="192" height="192" alt="Ícone do Bipou" />
+            <div className="project-card__header-info">
+              <span className="project-card__badge">Status: protótipo em testes.</span>
+              <h3 id="bipou-title" className="project-card__name">
+                Bipou | Conferência de números de série pelo iPhone
+              </h3>
+            </div>
+          </div>
           <p className="project-card__desc">
             Criei um app web que usa a câmera do iPhone para fotografar etiquetas de caixas e registrar modelo, cor, capacidade e número de série. A ideia é reduzir erros de digitação na conferência dos produtos antes da emissão da nota fiscal. O app também organiza os itens por orçamento e gera uma declaração de conferência em A4.
           </p>
+          <p className="project-card__meta">Web app · Mobile</p>
+          <TechStack items={bipouStack} />
         </article>
       </div>
     </section>

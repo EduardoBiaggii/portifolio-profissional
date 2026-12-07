@@ -571,3 +571,76 @@
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
   }
 }
+
+/* Bipou camera preview */
+.project-card__header--bipou { gap: clamp(0.75rem, 2vw, 1.25rem); }
+.project-card__header--bipou .project-card__header-info { min-width: 0; }
+.project-card__logo--bipou {
+  flex: 0 0 auto;
+  width: clamp(3rem, 7vw, 4.5rem);
+  height: auto;
+  aspect-ratio: 1;
+  border: 1px solid rgba(134, 239, 172, 0.25);
+  border-radius: 18px;
+}
+.bipou-preview {
+  overflow: hidden;
+  margin: 0 0 1.35rem;
+  border: 1px solid rgba(134, 239, 172, 0.26);
+  border-radius: 14px;
+  background: #10231d;
+  color: #d8f9e4;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.32);
+}
+.bipou-preview__header, .bipou-preview__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  padding: 0.55rem 0.7rem;
+  font-size: 0.65rem;
+  line-height: 1.25;
+}
+.bipou-preview__header {
+  border-top: 3px solid #76e5a2;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.bipou-preview__header span:last-child { color: #a0c8b3; font-size: 0.58rem; }
+.bipou-preview__camera {
+  display: grid;
+  justify-items: center;
+  gap: 0.45rem;
+  margin: 0 0.65rem;
+  padding: 0.55rem 0.35rem;
+  border-radius: 10px;
+  background: radial-gradient(ellipse at center, #30493f, #0a1411 78%);
+}
+.bipou-preview__guide {
+  width: min(100%, 13rem);
+  padding: 0.4rem;
+  border: 1px solid #76e5a2;
+  border-radius: 8px;
+  background: linear-gradient(transparent, rgba(118, 229, 162, 0.08));
+}
+.bipou-preview__label {
+  display: grid;
+  gap: 0.25rem;
+  place-content: center;
+  padding: 0.43rem 0.38rem;
+  border-radius: 3px;
+  background: #eeeee8;
+  color: #1d2822;
+  font-size: 0.63rem;
+  line-height: 1.15;
+}
+.bipou-preview__label > span { font-family: ui-monospace, monospace; }
+.bipou-preview__barcode {
+  display: block;
+  height: 0.68rem;
+  background: repeating-linear-gradient(90deg, #19251f 0 2px, transparent 2px 4px, #19251f 4px 5px, transparent 5px 8px, #19251f 8px 11px, transparent 11px 13px);
+}
+.bipou-preview__hint { color: #d8f9e4; font-size: 0.63rem; }
+.bipou-preview__footer { color: #cce8d8; }
+.bipou-preview__footer span:last-child { color: #93efb5; }
