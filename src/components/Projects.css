@@ -621,3 +621,45 @@
 .project-card__tech--godot { --tech-color: #73bded; }
 .project-card__tech--krita { --tech-color: #d6a3ef; }
 .projects-section.revealed .project-card:nth-child(3) { animation-delay: 0.25s; }
+
+/* Créditos de desenvolvimento, separados da stack técnica. */
+.project-card__tooling {
+  display: grid;
+  align-content: start;
+  gap: 0.85rem;
+  min-width: 0;
+}
+.project-card__tooling .project-card__stack { margin: 0; }
+.project-card__credits {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  background: rgba(255, 255, 255, 0.035);
+  font-family: var(--font-body);
+}
+.project-card__credits-label {
+  font-size: 0.65rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+.project-card__credits-values {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.95rem;
+  color: var(--text);
+  font-size: 0.79rem;
+  line-height: 1.35;
+}
+.project-card__credits-values b { font-weight: 500; color: var(--text-muted); }
+.aeva-preview__identity .aeva-preview__subtitle {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  line-height: 1.1;
+  font-weight: 700;
+  color: #f2e1b5;
+}

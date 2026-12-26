@@ -107,6 +107,7 @@ function AevaPreview() {
       </div>
       <div className="aeva-preview__identity">
         <strong>AEVA</strong>
+        <span className="aeva-preview__subtitle">Entre Eras</span>
         <span>Ação · Sobrevivência · Fantasia</span>
       </div>
     </figure>
@@ -211,10 +212,12 @@ type ProjectCardProps = {
   icon: string;
   preview: ReactNode;
   stack: Tech[];
+  ai: string;
+  ide: string;
   href?: string;
 };
 
-function ProjectCard({ id, title, status, description, metadata, icon, preview, stack, href }: ProjectCardProps) {
+function ProjectCard({ id, title, status, description, metadata, icon, preview, stack, ai, ide, href }: ProjectCardProps) {
   const iconImage = <img src={icon} alt="" width="192" height="192" className="project-card__logo" />;
   return (
     <article id={id} className="project-card project-card--aligned" data-reveal="zoom" aria-labelledby={`${id}-title`}>
@@ -234,7 +237,16 @@ function ProjectCard({ id, title, status, description, metadata, icon, preview, 
       </div>
       <p className="project-card__desc">{description}</p>
       <p className="project-card__meta">{metadata}</p>
-      <TechStack items={stack} />
+      <div className="project-card__tooling">
+        <TechStack items={stack} />
+        <aside className="project-card__credits" aria-label="Créditos de desenvolvimento">
+          <span className="project-card__credits-label">Desenvolvimento assistido por IA</span>
+          <div className="project-card__credits-values">
+            <span><b>IA:</b> {ai}</span>
+            <span><b>IDE:</b> {ide}</span>
+          </div>
+        </aside>
+      </div>
       <div className="project-card__footer">
         {href ? (
           <a href={href} target="_blank" rel="noopener noreferrer" className="project-card__link">
@@ -266,6 +278,8 @@ export default function Projects() {
           icon={plixAppLogo}
           preview={<PlixPreview />}
           stack={plixStack}
+          ai="Claude Sonnet 5.5"
+          ide="Antigravity IDE"
           href="https://plixv2.vercel.app"
         />
         <ProjectCard
@@ -277,16 +291,20 @@ export default function Projects() {
           icon={bipouAppLogo}
           preview={<BipouPreview />}
           stack={bipouStack}
+          ai="Astra 6.2"
+          ide="VS Code"
         />
         <ProjectCard
           id="aeva"
-          title="AEVA | RPG de ação e sobrevivência"
+          title="AEVA: Entre Eras"
           status="Em desenvolvimento"
           description="Projeto pessoal de um jogo 2D PvE com arte inspirada em anime, exploração de dimensões fantásticas, combate, personalização de personagens, progressão e puzzles. Estou desenvolvendo a experiência inicial e o tutorial com foco em dispositivos móveis, com planos de expansão para PC."
           metadata="Game · 2D · Mobile"
           icon={aevaAppLogo}
           preview={<AevaPreview />}
           stack={aevaStack}
+          ai="Claude Opus 5.6"
+          ide="VS Code"
         />
       </div>
     </section>
