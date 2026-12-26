@@ -663,3 +663,52 @@
   font-weight: 700;
   color: #f2e1b5;
 }
+
+/* Three equal-width project cards on desktop; keep the existing tablet/mobile grid. */
+@media (min-width: 900px) {
+  .section-inner.projects-section {
+    width: 94%;
+    max-width: 1440px;
+  }
+
+  .projects__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: clamp(0.75rem, 1.5vw, 1.25rem);
+  }
+
+  .project-card--aligned {
+    padding: clamp(1rem, 1.65vw, 1.65rem);
+  }
+
+  .project-card--aligned .project-card__header {
+    gap: 0.75rem;
+  }
+
+  .project-card--aligned .project-card__name {
+    font-size: clamp(1.25rem, 1.85vw, 1.85rem);
+  }
+
+  .project-card--aligned .project-card__logo-frame {
+    width: clamp(2.7rem, 4.3vw, 4.4rem);
+    border-radius: 16px;
+  }
+
+  .project-card--aligned .project-card__badge {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .aeva-preview {
+    gap: clamp(0.5rem, 1.1vw, 1rem);
+    padding: clamp(0.65rem, 1.2vw, 1.2rem);
+  }
+
+  .aeva-preview__mark {
+    width: clamp(4rem, 7vw, 8.5rem);
+  }
+
+  .aeva-preview__identity strong {
+    font-size: clamp(1.65rem, 2.4vw, 3rem);
+    letter-spacing: 0.06em;
+  }
+}
