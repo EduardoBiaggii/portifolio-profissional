@@ -272,7 +272,7 @@ export default function Projects() {
         <ProjectCard
           id="plix"
           title="Plix App"
-          status="Em desenvolvimento"
+          status="Em teste com usuários"
           description="Ferramenta de gestão de vendas e cálculo de comissão para vendedores de loja. Feita por quem viveu o problema."
           metadata="Produto · Mobile · 2025"
           icon={plixAppLogo}
