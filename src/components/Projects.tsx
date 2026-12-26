@@ -192,7 +192,7 @@ function TechIcon({ icon }: { icon: Tech['icon'] }) {
 
 function TechStack({ items }: { items: Tech[] }) {
   return (
-    <ul className="project-card__stack" aria-label="Stack utilizada">
+    <ul className="project-card__stack" aria-label="Stack utilizada" tabIndex={0}>
       {items.map((tech) => (
         <li key={tech.name} className={`project-card__tech project-card__tech--${tech.icon}`}>
           <TechIcon icon={tech.icon} />

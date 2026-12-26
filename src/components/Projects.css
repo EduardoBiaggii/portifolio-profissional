@@ -712,3 +712,39 @@
     letter-spacing: 0.06em;
   }
 }
+
+/* Keep stack and AI credits aligned across adjacent cards. */
+@media (min-width: 769px) {
+  .project-card--aligned .project-card__tooling {
+    grid-template-rows: 2.6rem minmax(0, 1fr);
+    align-content: stretch;
+  }
+
+  .project-card__tooling .project-card__stack {
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    min-width: 0;
+    width: 100%;
+    height: 2.6rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 0.35rem;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(240, 240, 239, 0.24) transparent;
+  }
+
+  .project-card__tooling .project-card__tech {
+    flex: 0 0 auto;
+  }
+
+  .project-card__tooling .project-card__stack:focus-visible {
+    outline: 2px solid rgba(186, 242, 199, 0.8);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  .project-card__tooling .project-card__credits {
+    align-self: stretch;
+    align-content: start;
+  }
+}
