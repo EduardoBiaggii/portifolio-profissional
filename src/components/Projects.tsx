@@ -2,10 +2,11 @@ import type { ReactNode } from 'react';
 import './Projects.css';
 import plixAppLogo from '../assets/apple-touch-icon.png';
 import bipouAppLogo from '../assets/bipou-icon.png';
+import aevaAppLogo from '../assets/aeva-icon.png';
 
 type Tech = {
   name: string;
-  icon: 'react' | 'typescript' | 'supabase' | 'tailwind' | 'javascript' | 'web' | 'ocr';
+  icon: 'react' | 'typescript' | 'supabase' | 'tailwind' | 'javascript' | 'web' | 'ocr' | 'godot' | 'krita';
 };
 
 function PlixPreview() {
@@ -98,6 +99,25 @@ function BipouPreview() {
   );
 }
 
+function AevaPreview() {
+  return (
+    <figure className="aeva-preview" aria-label="Identidade visual do jogo AEVA">
+      <div className="aeva-preview__mark">
+        <img src={aevaAppLogo} alt="" width="136" height="132" />
+      </div>
+      <div className="aeva-preview__identity">
+        <strong>AEVA</strong>
+        <span>Ação · Sobrevivência · Fantasia</span>
+      </div>
+    </figure>
+  );
+}
+
+const aevaStack: Tech[] = [
+  { name: 'Godot', icon: 'godot' },
+  { name: 'Krita', icon: 'krita' },
+];
+
 const bipouStack: Tech[] = [
   { name: 'JavaScript', icon: 'javascript' },
   { name: 'HTML/CSS', icon: 'web' },
@@ -113,6 +133,14 @@ const plixStack: Tech[] = [
 ];
 
 function TechIcon({ icon }: { icon: Tech['icon'] }) {
+  if (icon === 'godot') {
+    return <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M12 14h24l4 8-3 14H11L8 22l4-8ZM15 14V9l5 4m13 1V9l-5 4M15 25h3m12 0h3M20 32h8" /></svg>;
+  }
+
+  if (icon === 'krita') {
+    return <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="m18 27 17-17 5 5-17 17M18 27c-6-1-10 2-10 8v5h5c6 0 9-4 10-8z" /></svg>;
+  }
+
   if (icon === 'javascript') {
     return <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="7" y="7" width="34" height="34" rx="5" /><path d="M21 18v12c0 5-7 5-8 1m23-12c-2-3-8-2-8 2 0 5 8 3 8 8 0 4-6 5-9 2" /></svg>;
   }
@@ -249,6 +277,16 @@ export default function Projects() {
           icon={bipouAppLogo}
           preview={<BipouPreview />}
           stack={bipouStack}
+        />
+        <ProjectCard
+          id="aeva"
+          title="AEVA | RPG de ação e sobrevivência"
+          status="Em desenvolvimento"
+          description="Projeto pessoal de um jogo 2D PvE com arte inspirada em anime, exploração de dimensões fantásticas, combate, personalização de personagens, progressão e puzzles. Estou desenvolvendo a experiência inicial e o tutorial com foco em dispositivos móveis, com planos de expansão para PC."
+          metadata="Game · 2D · Mobile"
+          icon={aevaAppLogo}
+          preview={<AevaPreview />}
+          stack={aevaStack}
         />
       </div>
     </section>
